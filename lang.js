@@ -1,6 +1,6 @@
 /* English / Hindi switch.
 
-   - The Hindi fonts are downloaded only when someone switches to Hindi. */
+- The Hindi fonts are downloaded only when someone switches to Hindi. */
 (function () {
   const STORAGE_KEY = 'wedding-lang';
   const FONT_URL = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Lato:wght@300;400;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap';
@@ -8,6 +8,12 @@
   // [English text on the page, Hindi text]
   const PAIRS = [
     ["Together with their families", "अपने परिवारों के साथ"],
+    ["With the gracious blessings of their families", "उनके परिवारों के कृपापूर्ण आशीर्वाद से"],
+    ["Shree Ganeshay Namah", "श्री गणेशाय नमः"],
+    ["&", "एवं"],
+    ["Request the honor of your presence as they unite in sacred matrimony", "पवित्र विवाह सूत्र में बंधने के इस पावन अवसर पर आपकी गरिमामयी उपस्थिति का सादर अनुरोध करते हैं"],
+    ["Friday · December 11, 2026", "शुक्रवार · 11 दिसंबर 2026"],
+    ["Friday - December 11, 2026", "शुक्रवार - 11 दिसंबर 2026"],
     ["11 . 12 . 2026", "11 . 12 . 2026"],
     ["Shri Vijaynagar", "श्री विजयनगर"],
     ["Divya & Sunil's Wedding", "दिव्या और सुनील का विवाह"],
@@ -176,6 +182,7 @@
     ["Crafted & Developed by", "डिज़ाइनर एवं निर्माता"],
     ["🎵 Play Music", "🎵 संगीत चलाएँ"],
     ["🎶 Pause Music", "🎶 संगीत रोकें"],
+    ["⏹ Stop Music", "⏹ संगीत रोकें"],
     ["🎉 Congratulations! 🎉", "🎉 बधाई हो! 🎉"],
     ["❤️ Divya & Sunil ❤️", "❤️ दिव्या और सुनील ❤️"],
     ["Open Menu", "मेनू खोलें"],

@@ -441,19 +441,17 @@ setInterval(() => {
 // Background Music Player Control
 document.addEventListener('DOMContentLoaded', () => {
     const audio = document.getElementById('weddingAudio');
+    if (!audio) return;
 
-    //  floating music toggle button
+    const tr = typeof window.t === 'function' ? window.t : (s) => s;
+
     const musicBtn = document.createElement('button');
     musicBtn.id = 'bgMusicToggle';
-    musicBtn.innerHTML = tr('🎵 Play Music');
     musicBtn.style.cssText = `
         position: fixed;
         bottom: 25px;
         right: 25px;
         z-index: 9999;
-        background: linear-gradient(135deg, #d4af37, #ffd700);
-        color: #58181f;
-        border: 2px solid #fff;
         padding: 10px 18px;
         border-radius: 30px;
         font-family: 'Playfair Display', serif;
@@ -464,28 +462,58 @@ document.addEventListener('DOMContentLoaded', () => {
         transition: transform 0.3s ease, background 0.3s ease;
     `;
 
+    function syncButtonState() {
+        const playing = !audio.paused && !audio.ended;
+        if (playing) {
+            musicBtn.innerHTML = tr('⏹ Stop Music');
+            musicBtn.style.background = 'linear-gradient(135deg, #58181f, #3a0d12)';
+            musicBtn.style.color = '#ffd700';
+            musicBtn.style.border = '2px solid #ffd700';
+        } else {
+            musicBtn.innerHTML = tr('🎵 Play Music');
+            musicBtn.style.background = 'linear-gradient(135deg, #d4af37, #ffd700)';
+            musicBtn.style.color = '#58181f';
+            musicBtn.style.border = '2px solid #fff';
+        }
+    }
+
     musicBtn.onmouseover = () => musicBtn.style.transform = 'scale(1.08)';
     musicBtn.onmouseout = () => musicBtn.style.transform = 'scale(1)';
     document.body.appendChild(musicBtn);
 
-    let isPlaying = false;
+    // Try autoplay on load; if browser blocks unmuted autoplay, start on first user gesture
+    function tryAutoplay() {
+        audio.play().then(() => {
+            syncButtonState();
+        }).catch(() => {
+            syncButtonState();
+            const unlockOnGesture = () => {
+                if (audio.paused) {
+                    audio.play().then(syncButtonState).catch(() => {});
+                }
+            };
+            ['click', 'touchstart', 'keydown'].forEach((evt) => {
+                document.addEventListener(evt, unlockOnGesture, { once: true });
+            });
+        });
+    }
+
+    tryAutoplay();
+
+    // Keep button in sync with actual audio state
+    audio.addEventListener('play', syncButtonState);
+    audio.addEventListener('pause', syncButtonState);
+    audio.addEventListener('ended', syncButtonState);
+    window.addEventListener('langchange', syncButtonState);
 
     musicBtn.addEventListener('click', () => {
-        if (!isPlaying) {
-            audio.play().then(() => {
-                isPlaying = true;
-                musicBtn.innerHTML = tr('🎶 Pause Music');
-                musicBtn.style.background = 'linear-gradient(135deg, #58181f, #3a0d12)';
-                musicBtn.style.color = '#ffd700';
-            }).catch((error) => {
+        if (!audio.paused) {
+            audio.pause();
+            syncButtonState();
+        } else {
+            audio.play().then(syncButtonState).catch((error) => {
                 console.log("Audio play blocked or file not found.", error);
             });
-        } else {
-            audio.pause();
-            isPlaying = false;
-            musicBtn.innerHTML = tr('🎵 Play Music');
-            musicBtn.style.background = 'linear-gradient(135deg, #d4af37, #ffd700)';
-            musicBtn.style.color = '#58181f';
         }
     });
 });
@@ -874,7 +902,7 @@ function captureAndDownload() {
         overlay.classList.add('is-done');
         setTimeout(() => {
             overlay.style.display = 'none';
-        }, 950);
+        }, 1250);
     }
 
     function startAndScheduleFinish() {
@@ -884,7 +912,7 @@ function captureAndDownload() {
             overlay.classList.add('is-playing');
         }
         clearTimeout(window.__royalRibbonPreloaderTimer);
-        window.__royalRibbonPreloaderTimer = setTimeout(completePreloader, 4300);
+        window.__royalRibbonPreloaderTimer = setTimeout(completePreloader, 5000);
     }
 
     if (document.readyState === 'complete') {
